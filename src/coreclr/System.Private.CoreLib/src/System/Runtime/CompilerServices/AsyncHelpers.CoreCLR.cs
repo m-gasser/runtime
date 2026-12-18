@@ -1218,7 +1218,7 @@ namespace System.Runtime.CompilerServices
                 if ((continuation.Flags & ContinuationFlags.ContinueOnThreadPool) != 0)
                 {
                     SynchronizationContext? ctx = Thread.CurrentThreadAssumedInitialized._synchronizationContext;
-                    if (ctx == null || ctx.GetType() == typeof(SynchronizationContext))
+                    if (SynchronizationContext.AllowsContextFreeInlining(ctx))
                     {
                         TaskScheduler? sched = TaskScheduler.InternalCurrent;
                         if (sched == null || sched == TaskScheduler.Default)
@@ -1534,7 +1534,7 @@ namespace System.Runtime.CompilerServices
             if ((flags & ContinuationFlags.ContinueOnThreadPool) != 0)
             {
                 SynchronizationContext? syncCtx = currentThread._synchronizationContext;
-                if (syncCtx is null || syncCtx.GetType() == typeof(SynchronizationContext))
+                if (SynchronizationContext.AllowsContextFreeInlining(syncCtx))
                 {
                     TaskScheduler? sched = TaskScheduler.InternalCurrent;
                     if (sched is null || sched == TaskScheduler.Default)

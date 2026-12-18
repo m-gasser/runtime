@@ -49,7 +49,7 @@ namespace System.Runtime.CompilerServices
             {
                 Flags &= ~ContinuationFlags.ContinueOnThreadPool;
                 SynchronizationContext? ctx = Thread.CurrentThread._synchronizationContext;
-                if (ctx == null || ctx.GetType() == typeof(SynchronizationContext))
+                if (SynchronizationContext.AllowsContextFreeInlining(ctx))
                 {
                     TaskScheduler? sched = TaskScheduler.InternalCurrent;
                     if (sched == null || sched == TaskScheduler.Default)

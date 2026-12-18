@@ -620,9 +620,8 @@ namespace System.Threading.Tasks
             get
             {
                 // If there's a SynchronizationContext, we'll be conservative and say
-                // this is a bad location to inline.
-                SynchronizationContext? ctx = SynchronizationContext.Current;
-                if (ctx != null && ctx.GetType() != typeof(SynchronizationContext)) return false;
+                // this is a bad location to inline, unless the context allowed it.
+                if (!SynchronizationContext.AllowsContextFreeInlining(SynchronizationContext.Current)) return false;
 
                 // Similarly, if there's a non-default TaskScheduler, we'll be conservative
                 // and say this is a bad location to inline.
