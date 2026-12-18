@@ -31,6 +31,8 @@
     <Compile Include="Task\RunContinuationsAsynchronouslyTests.cs" />
     <Compile Include="Task\TPLTestException.cs" />
     <Compile Include="Task\TaskRunSyncTests.cs" />
+    <Compile Include="Task\PumpSynchronizationContext.cs" />
+    <Compile Include="Task\CapturedByConfigureAwaitFalseTests.cs" />
     <Compile Include="Task\TaskStatusTest.cs" />
     <Compile Include="Task\TaskPropertiesTests.cs" />
     <Compile Include="Task\TaskCreateTest.cs" />

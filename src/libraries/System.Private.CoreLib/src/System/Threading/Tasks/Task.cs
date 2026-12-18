@@ -2646,8 +2646,9 @@ namespace System.Threading.Tasks
             // continuationAction directly without wrapping it.
             TaskContinuation? tc;
 
-            // If the user wants the continuation to run on the current "context" if there is one...
-            if (continueOnCapturedContext)
+            // If the user wants the continuation to run on the current "context" if there is one
+            // (or the current context keeps continuations of ConfigureAwait(false) as well)...
+            if (SynchronizationContext.ContinueOnCapturedContext(continueOnCapturedContext))
             {
                 // First try getting the current synchronization context.
                 // If the current context is really just the base SynchronizationContext type,
@@ -2724,9 +2725,10 @@ namespace System.Threading.Tasks
             // continuationAction directly without wrapping it.
             TaskContinuation? tc;
 
-            // If the caller wants to continue on the current context/scheduler and there is one,
+            // If the caller wants to continue on the current context/scheduler and there is one
+            // (or the current context keeps continuations of ConfigureAwait(false) as well),
             // fall back to using the state machine's delegate.
-            if (continueOnCapturedContext)
+            if (SynchronizationContext.ContinueOnCapturedContext(continueOnCapturedContext))
             {
                 if (SynchronizationContext.Current is SynchronizationContext syncCtx && syncCtx.GetType() != typeof(SynchronizationContext))
                 {

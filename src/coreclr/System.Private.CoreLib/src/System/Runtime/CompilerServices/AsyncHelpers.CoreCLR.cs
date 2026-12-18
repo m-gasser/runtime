@@ -384,7 +384,7 @@ namespace System.Runtime.CompilerServices
 
             taskCont.Initialize(task);
 
-            if ((options & ConfigureAwaitOptions.ContinueOnCapturedContext) != 0)
+            if (SynchronizationContext.ContinueOnCapturedContext((options & ConfigureAwaitOptions.ContinueOnCapturedContext) != 0))
             {
                 CaptureContinuationContext(ref taskCont.ContinuationContext, ref taskCont.Flags);
             }
@@ -420,7 +420,7 @@ namespace System.Runtime.CompilerServices
 
             taskCont.Initialize<T>(task);
 
-            if ((options & ConfigureAwaitOptions.ContinueOnCapturedContext) != 0)
+            if (SynchronizationContext.ContinueOnCapturedContext((options & ConfigureAwaitOptions.ContinueOnCapturedContext) != 0))
             {
                 CaptureContinuationContext(ref taskCont.ContinuationContext, ref taskCont.Flags);
             }
@@ -483,7 +483,7 @@ namespace System.Runtime.CompilerServices
 
             vtsCont.Initialize(source, token);
 
-            if (continueOnCapturedContext)
+            if (SynchronizationContext.ContinueOnCapturedContext(continueOnCapturedContext))
             {
                 // We only need to capture flags.
                 // If needed, VTS will use the scheduling context captured in the "state".
@@ -548,7 +548,7 @@ namespace System.Runtime.CompilerServices
 
             vtsCont.Initialize<T>(source, token);
 
-            if (continueOnCapturedContext)
+            if (SynchronizationContext.ContinueOnCapturedContext(continueOnCapturedContext))
             {
                 // We only need to capture flags.
                 // If needed, VTS will use the scheduling context captured in the "state".
